@@ -7,3 +7,7 @@
 Engineering reports from Resonance Null Backend. Each report identifies the revision under review, records what was reproduced, and links proposed changes to their upstream pull requests.
 
 A report preserves the evidence available when it was written. Open the linked pull requests for the latest review, CI and merge status.
+
+## Reports
+
+**[CuriousBenchmarks](curiousbenchmarks/2026-12-03/README.md)** · benchmark validity and comparison integrity. 11 findings and 11 upstream pull requests.

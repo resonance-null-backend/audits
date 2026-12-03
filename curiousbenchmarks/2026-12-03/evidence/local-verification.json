@@ -1,0 +1,40 @@
+{
+  "audited_revision": "0c1a59a674a76aa1b99f2582ecdec579aac61bc5",
+  "reviewed_patch_edition": "08",
+  "independent_review_verdict": "ACCEPT",
+  "independent_review_sha256": "198b9b023738676cec7b60d88480b860ce058690b51443b72ad954154a025510",
+  "archived_measurement_revision": "be82310500fcbfe380b8e54d4a20f06cfda73846",
+  "local_verification": {
+    "node_total": 107,
+    "pages_command_total": 56,
+    "dotnet_tests_per_runtime": {
+      "net10.0": 321,
+      "net11.0": 321
+    },
+    "runtime_fixture_scope": [
+      {
+        "methods": 169,
+        "parameterCombinations": 441
+      },
+      {
+        "methods": 169,
+        "parameterCombinations": 441
+      }
+    ],
+    "independent_platform_matrix_cases": 46656,
+    "isolated_f01_chromium_scenarios": 5
+  },
+  "severity": {
+    "F01": "P1",
+    "F02": "P2",
+    "F03": "P2",
+    "F04": "P2",
+    "F05": "P2",
+    "F06": "P2",
+    "F07": "P2",
+    "F08": "P3",
+    "F09": "P2",
+    "F10": "P2",
+    "F11": "P2"
+  }
+}
