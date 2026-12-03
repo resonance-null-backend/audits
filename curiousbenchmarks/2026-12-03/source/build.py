@@ -21,6 +21,7 @@ REVIEW = json.loads((VOLUME / 'evidence/local-verification.json').read_text())
 SHA = LIVE['audited_revision']
 ARCHIVE = REVIEW['archived_measurement_revision']
 UPSTREAM = 'https://github.com/' + LIVE['upstream']
+REPORT_ROOT = 'https://github.com/resonance-null-backend/audits/blob/main/curiousbenchmarks/2026-12-03/'
 CAPTURE = LIVE['capture_time']
 PULLS = {row['id']: row for row in LIVE['findings']}
 PAGES = {1: 3, 2: 4, 3: 4, 4: 6, 5: 5, 6: 5, 7: 7, 8: 6, 9: 6, 10: 7, 11: 8}
@@ -80,11 +81,13 @@ def sheet(lang, page, label, content, style=''):
 
 
 def cover(lang, image):
-    uk = lang == 'uk'
     main = local(lang, 'Сортування без читання ключів', 'Sorting without reading the keys')
     bio = local(lang,
-        'Три бенчмарки створювали відкладений запит. Після виправлення вони читають 10 000 ключів на 10 000 моделей, а історія відокремлює новий замір.',
-        'Three benchmarks built a deferred query. The repair reads 10,000 keys for 10,000 models and gives the new workload a separate baseline.')
+        'Три бенчмарки створювали відкладений запит. У запропонованій правці перебір читає 10 000 ключів на 10 000 моделей, а новий замір отримує окрему історію.',
+        'Three benchmarks built a deferred query. With the proposed patch, enumeration reads 10,000 keys for 10,000 models and the new workload gets a separate baseline.')
+    states = [row['state'] for row in PULLS.values()]
+    opened, merged = states.count('open'), states.count('merged')
+    status = local(lang, f'{opened} відкритих PR · {merged} злито', f'{opened} open PRs · {merged} merged')
     exact = link(UPSTREAM + '/tree/' + SHA, SHA[:7])
     body = (f'<p class="eyebrow">{local(lang, "Інженерний аудит", "Engineering audit")}</p>'
             '<h1>CuriousBenchmarks</h1>'
@@ -92,7 +95,7 @@ def cover(lang, image):
             f'<div class="cover-panel"><img src="{image}" alt="Resonance Null Ø">'
             f'<div><div class="cover-stat"><b>{local(lang, "0 → 10 000", "0 → 10,000")}</b>'
             f'<span>{local(lang, "прочитаних ключів", "key reads")}</span></div>'
-            f'<div class="cover-stat"><span>{local(lang, "11 знахідок і 11 PR", "11 findings and 11 pull requests")}</span></div>'
+            f'<div class="cover-stat"><span>{esc(status)}</span></div>'
             f'<div class="cover-stat"><span>{local(lang, "Ревізія", "Source")} {exact}</span></div></div></div>'
             f'<p class="cover-note"><strong>{esc(main)}.</strong> {esc(bio)}</p>'
             f'<p class="cover-edition">{local(lang, "Випуск 01 · Подачі та докази", "Volume 01 · Upstream submissions")}</p>')
@@ -125,19 +128,19 @@ def contents(lang):
 
 
 def sort_page(lang):
-    original, fixed = local(lang, ('Оригінал', 'З перебором'), ('Original', 'With enumeration'))
+    original, proposed = local(lang, ('База', 'Запропонований перебір'), ('Base', 'Proposed enumeration'))
     left, right = local(lang, ('0', '10 000'), ('0', '10,000'))
     description = local(lang, 'прочитаних ключів', 'key reads')
     measured = local(lang, 'OrderV2 · ShortRun .NET 10 · 10 000 моделей', 'OrderV2 · ShortRun .NET 10 · 10,000 models')
     body = (f'<h2>{local(lang, "Час без сортування", "Timing without sorting")}</h2>' + finding(lang, 1)
             + f'<div class="counter"><div><strong>{left}</strong><span>{original} · {description}</span></div>'
-              f'<div><strong>{right}</strong><span>{fixed} · {description}</span></div></div>'
+              f'<div><strong>{right}</strong><span>{proposed} · {description}</span></div></div>'
             + f'<table class="readings"><tr><th colspan="2">{measured}</th></tr>'
               f'<tr><td>{original}</td><td class="value">{local(lang, "21,91 нс", "21.91 ns")}</td></tr>'
-              f'<tr><td>{fixed}</td><td class="value">{local(lang, "252,08 мс", "252.08 ms")}</td></tr></table>'
+              f'<tr><td>{proposed}</td><td class="value">{local(lang, "252,08 мс", "252.08 ms")}</td></tr></table>'
             + '<div class="callout">' + esc(local(lang,
-                'Архівні 14,858 нс OrderV2 вимірюють створення запиту. Compare позначає архів, Platforms вилучає його з підсумків, Trends зберігає історію.',
-                'The archived 14.858 ns for OrderV2 measures query construction. Compare labels the archive, Platforms excludes it from summaries and Trends retains the history.')) + '</div>')
+                'Архівні 14,858 нс OrderV2 вимірюють створення запиту. У запропонованій правці Compare позначає архів, Platforms вилучає його з підсумків, Trends зберігає історію.',
+                'The archived 14.858 ns for OrderV2 measures query construction. With the proposed patch, Compare labels the archive, Platforms excludes it from summaries and Trends retains the history.')) + '</div>')
     return sheet(lang, 3, 'F01 / P1', body)
 
 
@@ -176,7 +179,7 @@ def method(lang):
     runs = [run for row in PULLS.values() for run in row['workflow_runs']]
     gated = sum(run['conclusion'] == 'action_required' for run in runs)
     sample_run = next((run for run in runs if run['conclusion'] == 'action_required'), None)
-    ci_link = (f'<p>{link(sample_run["url"], local(lang, "Приклад запуску GitHub Actions", "Example GitHub Actions run"))}</p>'
+    ci_link = (f'<p>{link(sample_run["url"], local(lang, "Приклад очікування схвалення від супроводжувача", "Example awaiting maintainer approval"))}</p>'
                if sample_run else '')
     tests = local(lang,
         f"Локально пройшли {totals['node_total']} Node-тестів, серед них {totals['pages_command_total']} з команди Pages, і по 321 тесту на .NET 10 і 11. Незалежний прогін перевірив п’ять сценаріїв F01 у Chromium та 46 656 комбінацій платформ.",
@@ -192,6 +195,7 @@ def method(lang):
             + f'<h3 class="section-title">{local(lang, "Стан на GitHub", "Upstream status")}</h3>' + paragraph(submission) + ci_link
             + f'<h3 class="section-title">{local(lang, "Межі висновку", "Scope")}</h3>' + paragraph(scope)
             + '<div class="source-list">'
+            + f'<p>{link(REPORT_ROOT + local(lang, "README.uk.md", "README.md"), local(lang, "Повний аудит на GitHub", "Full audit on GitHub"))}</p>'
             + f'<p>{local(lang, "Перевірена ревізія", "Audited revision")}<br><span class="small-mono">{link(UPSTREAM + "/tree/" + SHA, SHA)}</span></p>'
             + f'<p>{local(lang, "Ревізія архівних вимірів", "Archived measurement revision")}<br><span class="small-mono">{link(UPSTREAM + "/tree/" + ARCHIVE, ARCHIVE)}</span></p></div>')
     return sheet(lang, 9, local(lang, 'МЕТОД І ДЖЕРЕЛА', 'METHOD AND SOURCES'), body, 'method')
@@ -266,7 +270,8 @@ def build():
                     assert f'F{number:02}' in pdf[page_number - 1].get_text(), (lang, number)
                 destinations = {item.get('nameddest'): item.get('page') for item in pdf[1].get_links()}
                 assert {key: value for key, value in destinations.items() if key} == {f'F{number:02}': page - 1 for number, page in PAGES.items()}
-                assert {UPSTREAM + '/tree/' + SHA, UPSTREAM + '/tree/' + ARCHIVE} <= {item.get('uri') for item in pdf[8].get_links()}
+                report_url = REPORT_ROOT + local(lang, 'README.uk.md', 'README.md')
+                assert {UPSTREAM + '/tree/' + SHA, UPSTREAM + '/tree/' + ARCHIVE, report_url} <= {item.get('uri') for item in pdf[8].get_links()}
                 for number, page_number in PAGES.items():
                     destination = f'proof-F{number:02}'
                     assert any(item.get('nameddest') == destination and item.get('page') == PROOF_PAGES[number] - 1

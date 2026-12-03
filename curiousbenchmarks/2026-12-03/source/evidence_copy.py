@@ -49,7 +49,6 @@ PROOF = {'F01': {'uk': 'Перебір читає 10 000 ключів. Нови�
          'en': 'Positional checks pass on .NET 10 and 11. The clear-on-return ID gets N on its '
                'first run and its own baseline on the next. The archived trend remains available.'},
  'F11': {'uk': 'Штатний тест знаходить спільний екземпляр на базі та різні екземпляри з патчем. '
-               'ZIP також відтворює повторне використання й 144 послідовні перевірки на рантайм.',
+               'Окремий локальний прогін перевірив 144 послідовні результати на кожному рантаймі.',
          'en': 'The repository test finds one shared instance on the base and distinct instances '
-               'with the patch. The ZIP also replays instance reuse and 144 sequential checks per '
-               'runtime.'}}
+               'with the patch. A separate local run checked 144 sequential results per runtime.'}}
