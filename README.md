@@ -11,3 +11,5 @@ A report preserves the evidence available when it was written. Open the linked p
 ## Reports
 
 **[CuriousBenchmarks](curiousbenchmarks/2026-12-03/README.md)** · benchmark validity and comparison integrity. 11 findings and 11 pull requests merged upstream.
+
+For republication of a report, [contact Resonance Null](https://resonance-null.github.io/#contact). For upstream code, see the license of the project linked from the report.
