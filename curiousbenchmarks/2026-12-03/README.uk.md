@@ -2,11 +2,11 @@
 
 **Коректність бенчмарків і порівнянь**
 
-[English](README.md) · [PDF українською](booklets/curiousbenchmarks-uk.pdf) · [PDF in English](booklets/curiousbenchmarks-en.pdf)
+[English](README.md) · [Оновлений PDF українською](booklets/curiousbenchmarks-merged-uk.pdf) · [Updated PDF in English](booklets/curiousbenchmarks-merged-en.pdf)
 
 Ревізія аудиту [`0c1a59a`](https://github.com/antomys/CuriousBenchmarks/tree/0c1a59a674a76aa1b99f2582ecdec579aac61bc5) у [antomys/CuriousBenchmarks](https://github.com/antomys/CuriousBenchmarks). Три LINQ-бенчмарки створювали відкладений запит. Контроль із перебором прочитав 10 000 ключів на 10 000 моделей. Інші знахідки стосуються умов порівняння, опису замірів і коректності допоміжного коду.
 
-**Оновлення upstream від 4 грудня 2026 року.** Супроводжувач CuriousBenchmarks злив усі 11 pull request у `master`. Кожна знахідка нижче веде до відповідного злитого PR. У PDF збережено попередній зріз на момент випуску, коли pull request ще були відкриті.
+**Оновлення від 4 грудня 2026 року.** Супроводжувач CuriousBenchmarks злив усі 11 PR у `master`. На обкладинках оновлених PDF зазначено цей результат. Датований запис перевірок усередині зберігає початкові спостереження. [Коміти злиття](evidence/upstream-merges.json) · [Початковий PDF українською](booklets/curiousbenchmarks-uk.pdf) · [Початковий PDF англійською](booklets/curiousbenchmarks-en.pdf)
 
 ## Подачі та докази
 

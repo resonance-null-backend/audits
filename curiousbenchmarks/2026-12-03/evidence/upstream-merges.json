@@ -1,0 +1,90 @@
+[
+  {
+    "number": 217,
+    "merged_at": "2026-12-04T03:10:13Z",
+    "merge_commit_sha": "0d1702e9a2a47d94545532513c7d8aff92f1100f",
+    "html_url": "https://github.com/antomys/CuriousBenchmarks/pull/217",
+    "head_sha": "e042dbe5b0bc34b8b60f95de37c1fab9d92a20b4",
+    "base": "master"
+  },
+  {
+    "number": 218,
+    "merged_at": "2026-12-04T03:11:32Z",
+    "merge_commit_sha": "d599c664c1369288e7f545e5ef3134a39f5321c7",
+    "html_url": "https://github.com/antomys/CuriousBenchmarks/pull/218",
+    "head_sha": "851c8eafa442d8d1d82404a1960823b97aaef560",
+    "base": "master"
+  },
+  {
+    "number": 219,
+    "merged_at": "2026-12-04T03:11:42Z",
+    "merge_commit_sha": "ad4ea2b025052e229518eee8a8218cc1170e97fe",
+    "html_url": "https://github.com/antomys/CuriousBenchmarks/pull/219",
+    "head_sha": "735f4fdc237874baa71c360ec9a0fd0461c2cafc",
+    "base": "master"
+  },
+  {
+    "number": 220,
+    "merged_at": "2026-12-04T03:13:54Z",
+    "merge_commit_sha": "60ad05b20f07d50216cfb734d2bd4c4d45d4846a",
+    "html_url": "https://github.com/antomys/CuriousBenchmarks/pull/220",
+    "head_sha": "9ce0ac961014d78632ddbed66765fb0fa02d5b92",
+    "base": "master"
+  },
+  {
+    "number": 221,
+    "merged_at": "2026-12-04T03:11:53Z",
+    "merge_commit_sha": "7b89e8ae8814b798ae9e7918b145af3cc3dda7a9",
+    "html_url": "https://github.com/antomys/CuriousBenchmarks/pull/221",
+    "head_sha": "857b748cfe1d7eb3d91b929c34389147acea0360",
+    "base": "master"
+  },
+  {
+    "number": 222,
+    "merged_at": "2026-12-04T03:12:03Z",
+    "merge_commit_sha": "e0d4ff3ef256d3df18b32d6012363a844bfae59f",
+    "html_url": "https://github.com/antomys/CuriousBenchmarks/pull/222",
+    "head_sha": "6f7478888b68303778d2a61dd854e725dc28ba30",
+    "base": "master"
+  },
+  {
+    "number": 223,
+    "merged_at": "2026-12-04T03:14:04Z",
+    "merge_commit_sha": "2f25eb7034fa06bac114adcece9380c20ea73d8f",
+    "html_url": "https://github.com/antomys/CuriousBenchmarks/pull/223",
+    "head_sha": "0b2ace25cdf579ab828b1bff54802a88c79b1d89",
+    "base": "master"
+  },
+  {
+    "number": 224,
+    "merged_at": "2026-12-04T03:14:15Z",
+    "merge_commit_sha": "b17d11dc906527c3a4a786c3c1ca048bda9831eb",
+    "html_url": "https://github.com/antomys/CuriousBenchmarks/pull/224",
+    "head_sha": "acab24cec7cd03c53c8a155da02e153c3e29d07a",
+    "base": "master"
+  },
+  {
+    "number": 225,
+    "merged_at": "2026-12-04T03:14:25Z",
+    "merge_commit_sha": "2907328186bd5e1a6763b8532bd99736e9af40df",
+    "html_url": "https://github.com/antomys/CuriousBenchmarks/pull/225",
+    "head_sha": "6a4fda399bf700fe6c0ef1f1328f8e033546bc27",
+    "base": "master"
+  },
+  {
+    "number": 226,
+    "merged_at": "2026-12-04T03:14:36Z",
+    "merge_commit_sha": "6fe2b888d5eea7ffb48088477f701d9809f3e73b",
+    "html_url": "https://github.com/antomys/CuriousBenchmarks/pull/226",
+    "head_sha": "8020eaacbf32fc9e15fb609ebcaf377ad5f44845",
+    "base": "master"
+  },
+  {
+    "number": 227,
+    "merged_at": "2026-12-04T03:14:51Z",
+    "merge_commit_sha": "14577d167af79512ba8a30e2997b176eee9f2721",
+    "html_url": "https://github.com/antomys/CuriousBenchmarks/pull/227",
+    "head_sha": "0f2f0a193406905a62c5c85383a6e30e3dcc10af",
+    "base": "master"
+  }
+]
