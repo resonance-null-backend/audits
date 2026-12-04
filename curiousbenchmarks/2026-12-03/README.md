@@ -2,11 +2,11 @@
 
 **Benchmark validity and comparison integrity**
 
-[Українською](README.uk.md) · [PDF українською](booklets/curiousbenchmarks-uk.pdf) · [PDF in English](booklets/curiousbenchmarks-en.pdf)
+[Українською](README.uk.md) · [Updated PDF in English](booklets/curiousbenchmarks-merged-en.pdf) · [Оновлений PDF українською](booklets/curiousbenchmarks-merged-uk.pdf)
 
 Audited revision [`0c1a59a`](https://github.com/antomys/CuriousBenchmarks/tree/0c1a59a674a76aa1b99f2582ecdec579aac61bc5) in [antomys/CuriousBenchmarks](https://github.com/antomys/CuriousBenchmarks). Three LINQ benchmarks constructed deferred queries. An enumeration control read 10,000 keys for 10,000 models. The remaining findings cover comparison conditions, measurement descriptions and helper behavior.
 
-**Upstream update, 4 December 2026.** The CuriousBenchmarks maintainer merged all 11 pull requests into `master`. Each finding below links to its merged pull request. The PDFs record the earlier publication snapshot, when the pull requests were still open.
+**Upstream update, 4 December 2026.** The CuriousBenchmarks maintainer merged all 11 pull requests into `master`. The updated PDFs show that result on their covers. The dated submission record inside preserves the earlier observations. [Merge commits](evidence/upstream-merges.json) · [Original English PDF](booklets/curiousbenchmarks-en.pdf) · [Original Ukrainian PDF](booklets/curiousbenchmarks-uk.pdf)
 
 ## Upstream submissions
 

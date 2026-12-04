@@ -1,5 +1,6 @@
 """Build the bilingual A5 submission record from its pinned GitHub evidence."""
 
+import argparse
 import base64
 import html
 import json
@@ -80,7 +81,7 @@ def sheet(lang, page, label, content, style=''):
             f'<footer><span>{esc(footer_label)}</span>{navigation}<span>{page:02} / {TOTAL_PAGES:02}</span></footer></section>')
 
 
-def cover(lang, image):
+def cover(lang, image, merge_update):
     main = local(lang, 'Сортування без читання ключів', 'Sorting without reading the keys')
     bio = local(lang,
         'Три бенчмарки створювали відкладений запит. У запропонованій правці перебір читає 10 000 ключів на 10 000 моделей, а новий замір отримує окрему історію.',
@@ -88,6 +89,10 @@ def cover(lang, image):
     states = [row['state'] for row in PULLS.values()]
     opened, merged = states.count('open'), states.count('merged')
     status = local(lang, f'{opened} відкритих PR · {merged} злито', f'{opened} open PRs · {merged} merged')
+    if merge_update:
+        status = local(lang, '11 із 11 PR злито · 04.12.2026', '11 of 11 PRs merged · 4 Dec 2026')
+    report_link = link(REPORT_ROOT + local(lang, 'README.uk.md', 'README.md'),
+                       local(lang, 'Звіт і поточний стан PR', 'Report and current PR status'))
     exact = link(UPSTREAM + '/tree/' + SHA, SHA[:7])
     body = (f'<p class="eyebrow">{local(lang, "Інженерний аудит", "Engineering audit")}</p>'
             '<h1>CuriousBenchmarks</h1>'
@@ -98,7 +103,7 @@ def cover(lang, image):
             f'<div class="cover-stat"><span>{esc(status)}</span></div>'
             f'<div class="cover-stat"><span>{local(lang, "Ревізія", "Source")} {exact}</span></div></div></div>'
             f'<p class="cover-note"><strong>{esc(main)}.</strong> {esc(bio)}</p>'
-            f'<p class="cover-edition">{local(lang, "Випуск 01 · Подачі та докази", "Volume 01 · Upstream submissions")}</p>')
+            f'<p class="cover-edition">{report_link if merge_update else local(lang, "Випуск 01 · Подачі та докази", "Volume 01 · Upstream submissions")}</p>')
     return sheet(lang, 1, local(lang, '03 грудня 2026 · УКР', '03 December 2026 · EN'), body, 'cover')
 
 
@@ -220,9 +225,9 @@ def proof_sheet(lang, number, ids):
     return sheet(lang, number, f'{ids[0]:02}–{ids[-1]:02} / {local(lang, "ДОКАЗИ", "EVIDENCE")}', body)
 
 
-def document(lang, image):
+def document(lang, image, merge_update):
     uk = lang == 'uk'
-    pages = [cover(lang, image), contents(lang), sort_page(lang),
+    pages = [cover(lang, image, merge_update), contents(lang), sort_page(lang),
              detail_page(lang, 4, 'Правила порівняння' if uk else 'Comparison rules', [2, 3], local(lang,
                          'Відтворено на тестових даних. У зафіксованих результатах таких пар немає. Різні назви CPU мають 11 із 12 пар Ubuntu.',
                          'Reproduced with fixtures. The pinned results contained no affected commit/job pairs; 11 of 12 Ubuntu pairs had different CPU labels.'), dense=True),
@@ -236,10 +241,15 @@ def document(lang, image):
     return f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{title}</title><style>{CSS}</style></head><body>{"".join(pages)}</body></html>'
 
 
-def build():
+def build(merge_update=False):
     assert SHA == REVIEW['audited_revision']
     assert list(FINDINGS) == list(PULLS) == list(PRIORITIES)
     assert len(PULLS) == 11 and [pr['number'] for pr in PULLS.values()] == list(range(217, 228))
+    if merge_update:
+        update = json.loads((VOLUME / 'evidence/upstream-merges.json').read_text())
+        assert [row['number'] for row in update] == [pr['number'] for pr in PULLS.values()]
+        assert all(row['merged_at'].startswith('2026-12-04T') and len(row['merge_commit_sha']) == 40
+                   for row in update)
     OUTPUT.mkdir(parents=True, exist_ok=True)
     image = mark()
     with TemporaryDirectory(prefix='rn-audit-print-') as tmp, sync_playwright() as playwright:
@@ -247,7 +257,7 @@ def build():
         browser = playwright.chromium.launch(executable_path=chrome)
         for lang in ('uk', 'en'):
             render = browser.new_page()
-            render.set_content(document(lang, image), wait_until='load')
+            render.set_content(document(lang, image, merge_update), wait_until='load')
             render.evaluate('document.fonts.ready')
             overflow = render.locator('.sheet').evaluate_all('''sheets => sheets.flatMap((sheet, index) => {
                 const content = sheet.querySelector('.content').getBoundingClientRect();
@@ -256,7 +266,7 @@ def build():
             })''')
             if overflow:
                 raise ValueError(f'{lang}: content overlaps the footer: {overflow}')
-            filename = f'curiousbenchmarks-{lang}.pdf'
+            filename = f'curiousbenchmarks-{"merged-" if merge_update else ""}{lang}.pdf'
             temporary = Path(tmp) / filename
             render.pdf(path=temporary, print_background=True, prefer_css_page_size=True, tagged=True, outline=True)
             render.close()
@@ -271,6 +281,8 @@ def build():
                 destinations = {item.get('nameddest'): item.get('page') for item in pdf[1].get_links()}
                 assert {key: value for key, value in destinations.items() if key} == {f'F{number:02}': page - 1 for number, page in PAGES.items()}
                 report_url = REPORT_ROOT + local(lang, 'README.uk.md', 'README.md')
+                if merge_update:
+                    assert report_url in {item.get('uri') for item in pdf[0].get_links()}
                 assert {UPSTREAM + '/tree/' + SHA, UPSTREAM + '/tree/' + ARCHIVE, report_url} <= {item.get('uri') for item in pdf[8].get_links()}
                 for number, page_number in PAGES.items():
                     destination = f'proof-F{number:02}'
@@ -290,4 +302,7 @@ def build():
 
 
 if __name__ == '__main__':
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--merge-update', action='store_true',
+                        help='Build a separate edition with the verified upstream merge status on its cover.')
+    build(parser.parse_args().merge_update)
