@@ -10,4 +10,4 @@
 
 ## Випуски
 
-**[CuriousBenchmarks](curiousbenchmarks/2026-12-03/README.uk.md)** · коректність бенчмарків і порівнянь. 11 знахідок і 11 upstream PR.
+**[CuriousBenchmarks](curiousbenchmarks/2026-12-03/README.uk.md)** · коректність бенчмарків і порівнянь. 11 знахідок і 11 PR, злитих у вихідному проєкті.

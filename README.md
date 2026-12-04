@@ -10,4 +10,4 @@ A report preserves the evidence available when it was written. Open the linked p
 
 ## Reports
 
-**[CuriousBenchmarks](curiousbenchmarks/2026-12-03/README.md)** · benchmark validity and comparison integrity. 11 findings and 11 upstream pull requests.
+**[CuriousBenchmarks](curiousbenchmarks/2026-12-03/README.md)** · benchmark validity and comparison integrity. 11 findings and 11 pull requests merged upstream.
