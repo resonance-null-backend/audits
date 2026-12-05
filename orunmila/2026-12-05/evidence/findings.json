@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "d602bdc612aa4203d07b80ee2cbab5fb338b5ed7",
+  "packageVersion": "1.1.1",
+  "selectedCount": 10,
+  "priorityScheme": "Engineering review priority; not CVSS",
+  "findings": [
+    {
+      "id": "F01",
+      "priority": "P1",
+      "title": "Live capture stops after a watched subdirectory is recreated",
+      "scope": "both Linux Sentinel entry points",
+      "status": "confirmed locally",
+      "evidence": {
+        "file": "evidence-watch.json",
+        "key": "standalone / intake"
+      },
+      "sources": [
+        {
+          "path": "src/capture/fs-sentinel/walker.js",
+          "start": 45,
+          "end": 65,
+          "url": "https://github.com/RevSheggs/orunmila/blob/d602bdc612aa4203d07b80ee2cbab5fb338b5ed7/src/capture/fs-sentinel/walker.js#L45-L65"
+        },
+        {
+          "path": "src/capture/fs-sentinel/walker.js",
+          "start": 92,
+          "end": 103,
+          "url": "https://github.com/RevSheggs/orunmila/blob/d602bdc612aa4203d07b80ee2cbab5fb338b5ed7/src/capture/fs-sentinel/walker.js#L92-L103"
+        }
+      ],
+      "control": "Before replacement and after restarting, edits are captured; after replacement but before restart they are missed.",
+      "limits": "Four-mechanism temporary-copy control restores capture. macOS/Windows and final closeout verdict not tested."
+    },
+    {
+      "id": "F02",
+      "priority": "P1",
+      "title": "Prune removes retained-session disk evidence",
+      "scope": "old flat event log",
+      "status": "confirmed locally",
+      "evidence": {
+        "file": "evidence-first.json",
+        "key": "retention-disk-evidence"
+      },
+      "sources": [
+        {
+          "path": "src/store/eventlog.js",
+          "start": 218,
+          "end": 231,
+          "url": "https://github.com/RevSheggs/orunmila/blob/d602bdc612aa4203d07b80ee2cbab5fb338b5ed7/src/store/eventlog.js#L218-L231"
+        }
+      ],
+      "control": "Retained session has one disk touch before prune and zero after; reconciliation untracked count changes 1 to 0.",
+      "limits": "Not the new retention command. Counterfactual preservation keeps the touch."
+    },
+    {
+      "id": "F03",
+      "priority": "P2",
+      "title": "Trail omits valid continued session-log parts",
+      "scope": "new session-log compatibility renderer",
+      "status": "confirmed locally",
+      "evidence": {
+        "file": "evidence-intake.json",
+        "key": "continued-log-trail"
+      },
+      "sources": [
+        {
+          "path": "src/trail/from-marks.js",
+          "start": 44,
+          "end": 54,
+          "url": "https://github.com/RevSheggs/orunmila/blob/d602bdc612aa4203d07b80ee2cbab5fb338b5ed7/src/trail/from-marks.js#L44-L54"
+        }
+      ],
+      "control": "Verifier passes and canonical reader sees before.txt and after.txt; trail displays only before.txt.",
+      "limits": "Canonical replay/chain is intact; temporary reader substitution restores the view."
+    },
+    {
+      "id": "F04",
+      "priority": "P2",
+      "title": "Compound qualified paths collapse by basename",
+      "scope": "shared claim extractor; new corroboration reproduced",
+      "status": "confirmed locally",
+      "evidence": {
+        "file": "evidence-intake.json",
+        "key": "compound-qualified-paths"
+      },
+      "sources": [
+        {
+          "path": "src/reconcile/task-extractor.js",
+          "start": 137,
+          "end": 152,
+          "url": "https://github.com/RevSheggs/orunmila/blob/d602bdc612aa4203d07b80ee2cbab5fb338b5ed7/src/reconcile/task-extractor.js#L137-L152"
+        },
+        {
+          "path": "src/opon/corroborate/claims.js",
+          "start": 55,
+          "end": 78,
+          "url": "https://github.com/RevSheggs/orunmila/blob/d602bdc612aa4203d07b80ee2cbab5fb338b5ed7/src/opon/corroborate/claims.js#L55-L78"
+        }
+      ],
+      "control": "frontend/format.js and backend/format.js collapse; changing the second basename produces a correct phantom finding.",
+      "limits": "Separate from documented old basename matching; a full-path dedupe control restores the missing finding."
+    },
+    {
+      "id": "F05",
+      "priority": "P2",
+      "title": "Merged PR from another repository verifies a different open PR",
+      "scope": "old VCS capture and reconciler",
+      "status": "confirmed locally",
+      "evidence": {
+        "file": "evidence-first.json",
+        "key": "qualified-pull-request-identity"
+      },
+      "sources": [
+        {
+          "path": "src/capture/vcs-evidence.js",
+          "start": 69,
+          "end": 83,
+          "url": "https://github.com/RevSheggs/orunmila/blob/d602bdc612aa4203d07b80ee2cbab5fb338b5ed7/src/capture/vcs-evidence.js#L69-L83"
+        },
+        {
+          "path": "src/reconcile/provenance.js",
+          "start": 161,
+          "end": 170,
+          "url": "https://github.com/RevSheggs/orunmila/blob/d602bdc612aa4203d07b80ee2cbab5fb338b5ed7/src/reconcile/provenance.js#L161-L170"
+        }
+      ],
+      "control": "Foreign repository PR 17 merged plus requested PR 17 open gives verified; requested open alone gives disregarded_failure.",
+      "limits": "Synthetic gh output through real hooks; no real PR state changed. New judge not claimed affected."
+    },
+    {
+      "id": "F06",
+      "priority": "P2",
+      "title": "Earlier passing CI snapshot overrides later failure",
+      "scope": "old VCS reconciler",
+      "status": "confirmed locally",
+      "evidence": {
+        "file": "evidence-first.json",
+        "key": "retry-ci-receipt"
+      },
+      "sources": [
+        {
+          "path": "src/reconcile/provenance.js",
+          "start": 178,
+          "end": 187,
+          "url": "https://github.com/RevSheggs/orunmila/blob/d602bdc612aa4203d07b80ee2cbab5fb338b5ed7/src/reconcile/provenance.js#L178-L187"
+        },
+        {
+          "path": "src/capture/vcs-evidence.js",
+          "start": 101,
+          "end": 117,
+          "url": "https://github.com/RevSheggs/orunmila/blob/d602bdc612aa4203d07b80ee2cbab5fb338b5ed7/src/capture/vcs-evidence.js#L101-L117"
+        }
+      ],
+      "control": "pass then fail gives verified; failure-only gives disregarded_failure.",
+      "limits": "Successful gh run list queries with simulated workflow results, not a failed gh pr checks invocation."
+    },
+    {
+      "id": "F07",
+      "priority": "P2",
+      "title": "Successful read masks a failed edit",
+      "scope": "old reconciler",
+      "status": "confirmed locally",
+      "evidence": {
+        "file": "evidence-first.json",
+        "key": "read-plus-failed-edit"
+      },
+      "sources": [
+        {
+          "path": "src/reconcile/provenance.js",
+          "start": 264,
+          "end": 281,
+          "url": "https://github.com/RevSheggs/orunmila/blob/d602bdc612aa4203d07b80ee2cbab5fb338b5ed7/src/reconcile/provenance.js#L264-L281"
+        }
+      ],
+      "control": "File bytes stay unchanged after a failure hook, but updated claim is verified; successful-edit control changes the bytes.",
+      "limits": "Operation evidence mismatch, not a semantic code-correctness assertion."
+    },
+    {
+      "id": "F08",
+      "priority": "P2",
+      "title": "Claims-block replay misses the live-gate finding",
+      "scope": "claims-block option; old laws replay",
+      "status": "confirmed locally",
+      "evidence": {
+        "file": "evidence-first.json",
+        "key": "claims-block-replay"
+      },
+      "sources": [
+        {
+          "path": "src/laws/gate.js",
+          "start": 368,
+          "end": 372,
+          "url": "https://github.com/RevSheggs/orunmila/blob/d602bdc612aa4203d07b80ee2cbab5fb338b5ed7/src/laws/gate.js#L368-L372"
+        },
+        {
+          "path": "bin/orunmila.js",
+          "start": 1758,
+          "end": 1767,
+          "url": "https://github.com/RevSheggs/orunmila/blob/d602bdc612aa4203d07b80ee2cbab5fb338b5ed7/bin/orunmila.js#L1758-L1767"
+        }
+      ],
+      "control": "Unsupported proved: npm test is blocked live but replay has no finding; recorded passing run is accepted live.",
+      "limits": "ORUNMILA_CLAIMS_BLOCK=1 is required; default mode not affected by this specific option omission."
+    },
+    {
+      "id": "F09",
+      "priority": "P2",
+      "title": "First new event after torn flat-log tail is unreadable",
+      "scope": "old flat event log",
+      "status": "confirmed locally",
+      "evidence": {
+        "file": "evidence-first.json",
+        "key": "truncated-tail-recovery"
+      },
+      "sources": [
+        {
+          "path": "src/store/eventlog.js",
+          "start": 112,
+          "end": 133,
+          "url": "https://github.com/RevSheggs/orunmila/blob/d602bdc612aa4203d07b80ee2cbab5fb338b5ed7/src/store/eventlog.js#L112-L133"
+        }
+      ],
+      "control": "The first new prompt joins a partial JSON line and disappears from normal reads; next claim and clean-tail control survive.",
+      "limits": "Only temporary fixture damaged. New multipart session log has a different recovery path."
+    },
+    {
+      "id": "F10",
+      "priority": "P2",
+      "title": "Later run retroactively satisfies earlier blocked claim",
+      "scope": "historical collapsed turns or legacy turn-boundary mode",
+      "status": "confirmed locally",
+      "evidence": {
+        "file": "evidence-first.json",
+        "key": "legacy-replay-sees-later-run"
+      },
+      "sources": [
+        {
+          "path": "bin/orunmila.js",
+          "start": 1752,
+          "end": 1764,
+          "url": "https://github.com/RevSheggs/orunmila/blob/d602bdc612aa4203d07b80ee2cbab5fb338b5ed7/bin/orunmila.js#L1752-L1764"
+        }
+      ],
+      "control": "First claim is blocked live, but replay accepts it after a later test in the same old turn; split-turn control flags it.",
+      "limits": "ORUNMILA_STRICT_PROOF=1 and legacy/collapsed turns in this reproduction. Standard current boundaries pass the control."
+    }
+  ]
+}
