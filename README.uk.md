@@ -10,7 +10,7 @@
 
 ## Випуски
 
-**[Orunmila](orunmila/2026-12-05/README.uk.md)** · захоплення доказів, журнал і коректність звіту. 10 знахідок і 10 поданих PR. [PDF EN](orunmila/2026-12-05/booklets/orunmila-audit-live-en.pdf) · [PDF UK](orunmila/2026-12-05/booklets/orunmila-audit-live-uk.pdf)
+**[Orunmila](orunmila/2026-12-05/README.uk.md)** · захоплення доказів, журнал і коректність звіту. 10 знахідок і 10 поданих PR.
 
 **[CuriousBenchmarks](curiousbenchmarks/2026-12-03/README.uk.md)** · коректність бенчмарків і порівнянь. 11 знахідок і 11 PR, злитих у вихідному проєкті.
 
