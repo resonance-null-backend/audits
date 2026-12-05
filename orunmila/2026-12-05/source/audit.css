@@ -1,0 +1,23 @@
+@page {size:A5;margin:0}
+:root {--ink:#171b2a;--paper:#faf4ea;--ochre:#8f7557;--oxide:#914934;--line:#d5c7b5;--muted:#665d56}
+*{box-sizing:border-box}html,body{margin:0;color:var(--ink);background:var(--paper)}
+body{font:10pt/1.48 'Noto Sans',sans-serif}a{color:var(--oxide);text-decoration:underline;text-underline-offset:2px}
+.sheet{position:relative;width:148mm;height:209.8mm;padding:12mm 13mm 18mm;break-after:page}.sheet:last-child{break-after:auto}
+header,footer,.eyebrow,.meta,.mono{font-family:'DejaVu Sans Mono',monospace}
+header,footer{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;font-size:7.1pt;color:var(--muted)}
+header{padding-bottom:3mm;border-bottom:.25mm solid var(--line)}
+footer{position:absolute;bottom:9mm;left:13mm;right:13mm;padding-top:2.5mm;border-top:.25mm solid var(--line)}
+h1,h2,h3{font-family:'Noto Serif',serif;font-weight:400;line-height:1.13;letter-spacing:-.025em;margin:0}
+h2{font-size:25pt;margin:6mm 0 4mm}h3{font-size:13pt;margin:4mm 0 2mm}p{margin:0 0 2.7mm}code,.mono{font-family:'DejaVu Sans Mono',monospace;font-size:7.7pt;overflow-wrap:anywhere}
+.cover{background:var(--ink);color:var(--paper)}.cover header,.cover footer{color:#d8c8b3;border-color:#70685e}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:7.5pt;margin:8mm 0 3mm;color:var(--oxide)}
+.cover .eyebrow{color:#d8c8b3}.cover h1{font-size:35pt;max-width:117mm}.subtitle{font-size:12pt;margin-top:4mm;max-width:110mm}
+.cover-grid{display:grid;grid-template-columns:52mm 1fr;gap:7mm;margin-top:8mm;align-items:center}.cover-grid img{width:52mm;height:52mm;object-fit:cover;border:.25mm solid #8e887e}
+.cover-stat{padding:2mm 0;border-top:.25mm solid #70685e}.cover-stat b{display:block;font:22pt/1.1 'Noto Serif',serif}.cover-stat span{font-size:8.2pt;color:#d8c8b3}.cover-note{margin-top:7mm;font-size:9pt;line-height:1.5}.cover .mono{color:#d8c8b3;margin-top:4mm;font-size:6.7pt}
+.meta{font-size:7.5pt;letter-spacing:.04em;color:var(--oxide);margin:5mm 0 2mm}.finding h2{font-size:22pt;margin:0 0 4mm}.finding p{font-size:9.25pt;line-height:1.45;margin-bottom:2.4mm}.label{font-size:7.3pt;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:3mm 0 1.3mm}
+.comparison{display:grid;grid-template-columns:1fr 1fr;border-top:.25mm solid var(--line);border-bottom:.25mm solid var(--line);margin:4mm 0;padding:3mm 0;gap:4mm;font-size:9pt;line-height:1.35}.comparison>div+div{padding-left:4mm;border-left:.25mm solid var(--line)}.comparison b{display:block;font-size:7pt;color:var(--muted);margin-bottom:1.5mm;letter-spacing:.04em;text-transform:uppercase}
+.limit{padding-left:3mm;border-left:.7mm solid var(--ochre);color:var(--muted);font-size:8.2pt!important;margin-top:3mm!important}.proof-line{font-size:7.6pt!important;margin-top:3mm!important}.branch{font-size:6.7pt;margin-top:2mm;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:8.5pt;line-height:1.35}td,th{padding:2.2mm 0;border-bottom:.22mm solid var(--line);text-align:left;vertical-align:top}th{font-size:7.2pt;color:var(--muted);font-weight:500}.index td:first-child{width:11mm;font:7.8pt 'DejaVu Sans Mono',monospace}.index td:nth-child(3){width:10mm;color:var(--oxide)}.index td:last-child{width:8mm;text-align:right}.index a{text-decoration:none}.legend{font-size:8.5pt;margin-top:5mm;color:var(--muted)}
+.callout{background:#eee3d5;padding:4mm;margin:4mm 0;font-size:9.2pt}.pipeline{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:.25mm solid var(--line);border-bottom:.25mm solid var(--line);margin:5mm 0;padding:3mm 0;gap:3mm;font-size:8.8pt}.pipeline span{display:block;color:var(--muted);font-size:7.2pt;margin-bottom:2mm}.small{font-size:8.4pt;line-height:1.47}.small p{margin-bottom:2.7mm}.registry{font-size:7.7pt}.registry td{padding:2mm 0}.registry td:first-child{width:11mm}.registry td:nth-child(2){width:44mm;font-family:'DejaVu Sans Mono',monospace;font-size:7.2pt}.hash{font-size:6.8pt;overflow-wrap:anywhere}.status{border-top:.25mm solid var(--line);padding-top:3mm;margin-top:4mm;font-size:8.4pt}.draft{color:var(--oxide);font-weight:bold;font-size:8.3pt;margin-top:3mm}
+
+.registry.live td{padding:1.15mm 0}.registry.live td:nth-child(2){width:58mm}.registry.live td:last-child{width:45mm}.registry.live code{font-size:7.1pt}

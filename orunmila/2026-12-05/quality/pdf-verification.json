@@ -1,0 +1,30 @@
+{
+  "uk": {
+    "pages": 15,
+    "cyrillic_characters": 8351,
+    "links": 35,
+    "required_live_prs": 10,
+    "attachments": [
+      "pr-candidates.zip",
+      "local-verification.json",
+      "live-pull-requests.json"
+    ],
+    "sha256": "0b12057384fbbbe7fca83856d7272b6fc6906bcbf52a529d26f9f3188d18112f",
+    "logical_checks": "passed",
+    "visual_review": "All 15 pages inspected in final Poppler render. No clipping, overlap or glyph defects observed."
+  },
+  "en": {
+    "pages": 15,
+    "cyrillic_characters": 0,
+    "links": 35,
+    "required_live_prs": 10,
+    "attachments": [
+      "pr-candidates.zip",
+      "local-verification.json",
+      "live-pull-requests.json"
+    ],
+    "sha256": "f6b3932c33f1febffebb92176d9ffffa962710c592a89c272dc5c35b174ded34",
+    "logical_checks": "passed",
+    "visual_review": "All 15 pages inspected in final Poppler render. No clipping, overlap or glyph defects observed."
+  }
+}

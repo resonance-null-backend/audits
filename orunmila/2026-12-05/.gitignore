@@ -1,0 +1,7 @@
+source/__pycache__/
+quality/en/
+quality/uk/
+quality/*.png
+quality/verification.json
+booklets/*.html
+quality/*.log
