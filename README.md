@@ -10,6 +10,8 @@ A report preserves the evidence available when it was written. Open the linked p
 
 ## Reports
 
+**[SecureDoc](securedoc/2026-12-19/README.md)** · 20 reproducible editor cases, 15 Lean theorems and four proposed changes. The upstream PRs closed unmerged.
+
 **[Orunmila](orunmila/2026-12-05/README.md)** · evidence capture, storage and reporting correctness. 10 findings and 10 submitted PRs.
 
 **[CuriousBenchmarks](curiousbenchmarks/2026-12-03/README.md)** · benchmark validity and comparison integrity. 11 findings and 11 pull requests merged upstream.
