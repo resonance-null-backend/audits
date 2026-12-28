@@ -10,6 +10,8 @@ A report preserves the evidence available when it was written. Open the linked p
 
 ## Reports
 
+**[Quantum software](https://github.com/resonance-null-backend/quantum-audit/blob/main/README.en.md)** · six libraries, nine issue reports and nine proposed changes. [Four research notes with examples](https://resonance-null.github.io/research/)
+
 **[Sales](sales/2026-12-19/README.md)** · 20 order calculation examples, four proposed changes and one independently runnable test per example.
 
 **[SecureDoc](securedoc/2026-12-19/README.md)** · 20 reproducible editor cases, 15 Lean theorems and four proposed changes. The upstream PRs closed unmerged.
